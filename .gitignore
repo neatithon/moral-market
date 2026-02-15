@@ -1,0 +1,31 @@
+
+# JetBrains IDE
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# Logs
+*.log
+
+# Composer
+vendor/
+composer.lock
+
+# Docker
+docker-compose.override.yml
+
+# Environment & Config
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Other
+node_modules/
+dist/
+build/
+coverage/
+
+# Misc
+.antigravityignore

@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  moral-db:
+    image: mariadb:10.5
+    container_name: moral_project_db_v1
+    environment:
+      MYSQL_ROOT_PASSWORD: ""
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: moral
+    volumes:
+      - ./docker/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - moral_db_data:/var/lib/mysql
+    networks:
+      - moral-net
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      timeout: 20s
+      retries: 10
+
+  moral-web:
+    build:
+      context: ./docker/php
+    container_name: moral_project_web_v1
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html/moral
+      - ./docker/php/config.docker.php:/var/www/html/moral/config.php
+    networks:
+      - moral-net
+    depends_on:
+      - moral-db
+
+networks:
+  moral-net:
+    driver: bridge
+
+volumes:
+  moral_db_data:
